@@ -1,5 +1,17 @@
 # Experiments
 
+## Sequence and AIS consistency blend
+
+v018 learned from 96 elapsed-time samples per AIS track and included a tabular branch. v019 added 26 measurements of destination, navigation-status and registry consistency. Neither alone cleared its verification gate. v021 learned per-class weights for both models and the earlier motion CatBoost model on three development panels. The two verification panels were excluded from that weight fit.
+
+| Source check | v010 | v021 |
+|---|---:|---:|
+| Northern verification | 0.30974 | 0.31710 |
+| Late temporal verification | 0.36678 | 0.37154 |
+| 65%-retained temporal development | 0.36166 | 0.38094 |
+
+The paired 95% intervals for the northern and late gains were [−0.00491, +0.02161] and [−0.00709, +0.01794]. These are source tests. The full refit changed 3,164 test predictions from v010 and preserved the strict swap decoder. The manual upload of `submissions/v021_sequence_claims_blend.csv` scored **0.3838** public Macro-F1, **0.0315** above v010. The detailed report and prediction archives are in `reports/grouped/v021_sequence_claims_blend/`. Sequence training uses `torch==2.9.1` in addition to the existing environment.
+
 ## Public baseline and next candidate
 
 The user-reported first manual upload, `v004_sequence_capacity.csv`, scored **0.3408** public Macro-F1. The subsequent v008 candidate refit the reporting-filtered base and added a strict reciprocal dimension and trajectory rule for swaps. Both signals coincided on eight source ships, all labelled identity swap, and on 58 test ships. On the v006 panels, the rule raised geographic Macro-F1 from 0.28808 to 0.32518 and temporal Macro-F1 from 0.34103 to 0.35421. Those gains involve one and two detected holdout ships, respectively.

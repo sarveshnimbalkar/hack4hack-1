@@ -24,6 +24,10 @@ def add_motion(frame, split):
     return join_complete(frame, motion)
 
 
+def add_claims(frame, split):
+    return join_complete(frame, pd.read_parquet(PROCESSED / f"{split}_ais_claims.parquet", use_threads=False))
+
+
 def load_thin(ids):
     frame = pd.read_parquet(PROCESSED / "train_thin65_features.parquet", use_threads=False).loc[ids]
     context = pd.read_parquet(PROCESSED / "train_thin65_context.parquet", use_threads=False)
@@ -106,7 +110,7 @@ def evaluate(key, output, ids, truth, classes, base, swaps, predictions, exclude
     return scores
 
 
-def run(name, threads):
+def run(name, threads, *, claims=False, learner=None):
     output = ROOT / "reports/grouped" / name
     output.mkdir(exist_ok=False)
     metadata = json.loads((BASE / "summary.json").read_text())
@@ -116,8 +120,12 @@ def run(name, threads):
     source, labels = load_source()
     source = add_motion(source, "train")
     thin = load_thin(source.index)
+    if claims:
+        source = add_claims(source, "train")
+        thin = add_claims(thin, "thin65")
     probe = normalize(source.iloc[:50])
-    columns = base_columns + [col for col in probe if col.startswith(("motion_", "dom_"))]
+    prefixes = ("motion_", "dom_", "ais_claim_") if claims else ("motion_", "dom_")
+    columns = base_columns + [col for col in probe if col.startswith(prefixes)]
     classes = np.asarray(sorted(labels.unique()), dtype=str)
     y = pd.Series(pd.Categorical(labels, categories=classes).codes, index=labels.index)
     vessel_type = pd.read_csv(RAW / "vessels.csv", index_col="ship_id").vessel_type
@@ -126,8 +134,9 @@ def run(name, threads):
     excluded = verify.index[verify[["geographic", "temporal"]].eq("validation").any(axis=1)]
     panels = {}
     selected = None
+    development_kinds = (learner,) if learner else KINDS[:2]
     for panel, roles in (("development", dev), ("verification", verify)):
-        kinds = KINDS[:2] if panel == "development" or selected == "ensemble" else (selected,)
+        kinds = development_kinds if panel == "development" else KINDS[:2] if selected == "ensemble" else (selected,)
         for split in ("geographic", "temporal"):
             ids, truth, check_classes, baseline, swaps = local_view(panel, split, metadata, vessel_type, roles)
             if not np.array_equal(check_classes, classes):
@@ -155,14 +164,15 @@ def run(name, threads):
                     {model: p[1] for model, p in predicted.items()}, excluded, bias,
                 )
         if panel == "development":
-            selected = max(KINDS, key=lambda kind: np.mean([row[kind] - row["v010"] for row in panels.values()]))
-            development = {kind: np.mean([row[kind] - row["v010"] for row in panels.values()]) for kind in KINDS}
+            available = tuple(kind for kind in KINDS if all(kind in row for row in panels.values()))
+            development = {kind: np.mean([row[kind] - row["v010"] for row in panels.values()]) for kind in available}
+            selected = max(development, key=development.get)
             print(f"Development gains: {development}. Verifying {selected}", flush=True)
     gains = [row[selected] - row["v010"] for key, row in panels.items() if key.startswith("verification")]
     stress_gain = panels["development_thinned"][selected] - panels["development_thinned"]["v010"]
     promote = min(gains) >= -0.004 and np.mean(gains) >= 0.008 and stress_gain >= 0
     report = {
-        "run": name, "baseline": BASE.name, "features": columns, "blend_fraction": FRACTION,
+        "run": name, "baseline": BASE.name, "features": columns, "blend_fraction": FRACTION, "ais_claims": claims,
         "models": panels, "selected": selected, "promotion_check_passed": bool(promote),
         "training_weights": {"clean": 0.65, "thinned": 0.35},
         "limitations": ["Validation scores use source labels.", "The thinned panel is also a development panel."],
@@ -175,7 +185,11 @@ def run(name, threads):
 
     ids = sample_ids()
     test = add_motion(load_features("test").loc[ids], "test")
-    target = pd.concat([test, add_motion(load_features("unlabelled"), "unlabelled")], verify_integrity=True)
+    unlabelled = add_motion(load_features("unlabelled"), "unlabelled")
+    if claims:
+        test = add_claims(test, "test")
+        unlabelled = add_claims(unlabelled, "unlabelled")
+    target = pd.concat([test, unlabelled], verify_integrity=True)
     evaluations = [normalize(test, target)]
     kinds = KINDS[:2] if selected == "ensemble" else (selected,)
     models = {
@@ -199,7 +213,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
     parser.add_argument("--threads", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--claims", action="store_true", help="Include destination and AIS consistency features")
+    parser.add_argument("--learner", choices=KINDS[:2], help="Benchmark only one learner")
     args = parser.parse_args()
     if not args.name.isascii() or not args.name.replace("_", "").replace("-", "").isalnum():
         parser.error("Use letters, digits, underscores or dashes in the name")
-    run(args.name, args.threads)
+    run(args.name, args.threads, claims=args.claims, learner=args.learner)
