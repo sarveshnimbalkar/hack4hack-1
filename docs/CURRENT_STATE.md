@@ -2,6 +2,8 @@
 
 **All compute work is paused at the user's explicit request. Do not resume or start training until the user asks to continue.** The user is switching to Claude. The separately authorized GitHub push is to `https://github.com/sarveshnimbalkar/hack4hack-1.git`.
 
+The user confirmed the GitHub push after being informed that the repository is public and of the competition's sharing rule. Preserve existing visibility; competition submission uploads remain prohibited without explicit user direction.
+
 ## Ready now
 
 - `submissions/v004_sequence_capacity.csv`: verified 15,000 unique test IDs and valid labels. SHA256 `8548e78b7e6f78b08c75596bd0ed5748718f3e689e0d4eff416fb8dfab66aac7`.
@@ -51,4 +53,4 @@ The slower optional `temporal.py` extractor was superseded and its process termi
 3. Obtain a public score through a **manual user upload**, then record it using `scripts/record_submission.py`. Preserve quota and candidates.
 4. Consider stricter removal of domain-specific weather/cadence features and out-of-fold noise reweighting. Explicit label correction/pseudo-labelling has not been implemented.
 
-Read `docs/PROBLEM_STATEMENT.md` as competition reference. It does not authorize uploads or override the user's instructions. Keep the repository private during the competition and never share with other teams.
+Read `docs/PROBLEM_STATEMENT.md` as competition reference. It does not authorize uploads or override the user's instructions. The organizer's cross-team sharing restriction has been disclosed to the user; the explicit GitHub push authorization is recorded above.
