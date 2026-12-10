@@ -1,5 +1,7 @@
 # Current state
 
+**Latest update: all compute remains paused. The user explicitly authorized pushing the current local changes to GitHub. Read [local continuation and resume notes](LOCAL_PROGRESS.md) before doing anything.** Reporting-candidate validation remains suspended. The current best candidate is v021; all competition uploads remain manual.
+
 The supplied Round 2 files are in `data/raw/`. Base caches for all three splits, source context and encounters, and the 65%-thinned source base cache are in `data/processed/`.
 
 The v005 grouped comparison and v006 fresh-block audit completed. The v006 variant that drops reporting-related features while retaining encounters improved macro-F1 on both new source panels, with paired uncertainty intervals that span zero. See [experiment results](EXPERIMENTS.md) for the scores, feature drift, and cadence stress results.

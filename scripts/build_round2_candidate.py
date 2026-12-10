@@ -110,8 +110,8 @@ def write_candidate(name, ids, classes, prob, swap_mask, manifest, *, decoded=No
         raise ValueError("Invalid final class assignments")
     np.savez_compressed(artifact_dir / "predictions.npz", ids=ids.to_numpy(dtype=str),
                         prob=prob, classes=classes, decoded=pred, swap_mask=np.asarray(swap_mask))
-    with output.open("x") as f:
-        pd.DataFrame({"id": ids, "label": classes[pred]}).to_csv(f, index=False)
+    with output.open("x", newline="", encoding="utf-8") as f:
+        pd.DataFrame({"id": ids, "label": classes[pred]}).to_csv(f, index=False, lineterminator="\n")
     manifest["submission_sha256"] = hashlib.sha256(output.read_bytes()).hexdigest()
     manifest["test_swap_matches"] = int(swap_mask.sum())
     (artifact_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

@@ -7,9 +7,9 @@ import polars as pl
 
 ROOT = Path(__file__).resolve().parents[1]
 
-def extract(split, retain=1.0):
+def extract(split, retain=1.0, pings_path=None, output_path=None):
     raw = ROOT / 'data/raw'
-    q = pl.scan_parquet(raw / f'{split}_pings.parquet').unique(subset=['ship_id','ts'], keep='first', maintain_order=True)
+    q = pl.scan_parquet(pings_path or raw / f'{split}_pings.parquet').unique(subset=['ship_id','ts'], keep='first', maintain_order=True)
     if retain < 1:
         # Deterministic timestamp hash; thinning never consults labels.
         q=q.filter(pl.col('ts').hash(seed=123)%10000 < int(retain*10000))
@@ -58,7 +58,7 @@ def extract(split, retain=1.0):
     from side_features import enrich
     f=enrich(f,raw)
     suffix='' if retain==1 else f'_thin{int(retain*100)}'
-    out=ROOT/'data/processed'/f'{split}{suffix}_features.parquet'
+    out=Path(output_path) if output_path is not None else ROOT/'data/processed'/f'{split}{suffix}_features.parquet'
     out.parent.mkdir(parents=True,exist_ok=True)
     f.to_parquet(out);print('Saved',out.name,f.shape,flush=True)
     return f
