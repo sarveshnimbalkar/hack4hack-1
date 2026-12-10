@@ -4,14 +4,16 @@
     "raw_messages": 4538039,
     "features": 274,
     "deduplicated_messages": 4493108,
-    "context_features": 28
+    "context_features": 28,
+    "fastsequence_features": 74
   },
   "test": {
     "ships": 15000,
     "raw_messages": 1898423,
     "features": 274,
     "deduplicated_messages": 1879627,
-    "context_features": 28
+    "context_features": 28,
+    "fastsequence_features": 74
   },
   "unlabelled": {
     "ships": 25000,

@@ -1,0 +1,157 @@
+{
+  "run": "v003_fastsequence",
+  "mode": "invariant",
+  "split": "random",
+  "context": true,
+  "encounters": true,
+  "temporal": false,
+  "fast_sequence": true,
+  "seed": 42,
+  "macro_f1": 0.33077682380351736,
+  "best_iteration": 241,
+  "train_rows": 19500,
+  "valid_rows": 5500,
+  "n_features": 384,
+  "classification": {
+    "at_anchor": {
+      "precision": 0.5717054263565892,
+      "recall": 0.47275641025641024,
+      "f1-score": 0.5175438596491229,
+      "support": 624.0
+    },
+    "cargo_transit": {
+      "precision": 0.5561224489795918,
+      "recall": 0.5578300921187308,
+      "f1-score": 0.5569749616760348,
+      "support": 977.0
+    },
+    "catch_transshipment": {
+      "precision": 0.2077922077922078,
+      "recall": 0.24427480916030533,
+      "f1-score": 0.22456140350877193,
+      "support": 131.0
+    },
+    "drifting_breakdown": {
+      "precision": 0.3022222222222222,
+      "recall": 0.40718562874251496,
+      "f1-score": 0.3469387755102041,
+      "support": 167.0
+    },
+    "fuel_transfer": {
+      "precision": 0.2695035460992908,
+      "recall": 0.2714285714285714,
+      "f1-score": 0.2704626334519573,
+      "support": 140.0
+    },
+    "going_dark": {
+      "precision": 0.19767441860465115,
+      "recall": 0.2677165354330709,
+      "f1-score": 0.22742474916387959,
+      "support": 127.0
+    },
+    "gps_spoofing": {
+      "precision": 0.25210084033613445,
+      "recall": 0.297029702970297,
+      "f1-score": 0.2727272727272727,
+      "support": 101.0
+    },
+    "identity_swap": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 17.0
+    },
+    "longlining": {
+      "precision": 0.3054545454545455,
+      "recall": 0.1830065359477124,
+      "f1-score": 0.22888283378746593,
+      "support": 459.0
+    },
+    "mpa_fishing": {
+      "precision": 0.20707070707070707,
+      "recall": 0.3445378151260504,
+      "f1-score": 0.2586750788643533,
+      "support": 119.0
+    },
+    "purse_seining": {
+      "precision": 0.6443594646271511,
+      "recall": 0.8891820580474934,
+      "f1-score": 0.7472283813747228,
+      "support": 379.0
+    },
+    "rendezvous_wait": {
+      "precision": 0.3244274809160305,
+      "recall": 0.38288288288288286,
+      "f1-score": 0.3512396694214876,
+      "support": 222.0
+    },
+    "rescue_assist": {
+      "precision": 0.3125,
+      "recall": 0.23809523809523808,
+      "f1-score": 0.2702702702702703,
+      "support": 21.0
+    },
+    "research_survey": {
+      "precision": 0.11587982832618025,
+      "recall": 0.1125,
+      "f1-score": 0.11416490486257928,
+      "support": 240.0
+    },
+    "sanctions_tanker": {
+      "precision": 0.2987012987012987,
+      "recall": 0.23958333333333334,
+      "f1-score": 0.2658959537572254,
+      "support": 96.0
+    },
+    "tanker_transit": {
+      "precision": 0.44766708701134933,
+      "recall": 0.4664914586070959,
+      "f1-score": 0.4568854568854569,
+      "support": 761.0
+    },
+    "trawling": {
+      "precision": 0.7867924528301887,
+      "recall": 0.546526867627785,
+      "f1-score": 0.6450116009280742,
+      "support": 763.0
+    },
+    "unlicensed_fishing": {
+      "precision": 0.15384615384615385,
+      "recall": 0.28205128205128205,
+      "f1-score": 0.19909502262443438,
+      "support": 156.0
+    },
+    "accuracy": 0.44727272727272727,
+    "macro avg": {
+      "precision": 0.3307677849541274,
+      "recall": 0.34461551232382076,
+      "f1-score": 0.33077682380351736,
+      "support": 5500.0
+    },
+    "weighted avg": {
+      "precision": 0.4682166378332514,
+      "recall": 0.44727272727272727,
+      "f1-score": 0.4500489967450149,
+      "support": 5500.0
+    }
+  },
+  "params": {
+    "n_estimators": 250,
+    "learning_rate": 0.04,
+    "num_leaves": 15,
+    "max_depth": -1,
+    "min_child_samples": 20,
+    "colsample_bytree": 0.85,
+    "subsample": 0.85,
+    "subsample_freq": 1,
+    "reg_lambda": 6,
+    "reg_alpha": 0.3,
+    "class_weight": "balanced",
+    "verbosity": -1,
+    "n_jobs": 2,
+    "random_state": 42,
+    "max_bin": 63,
+    "force_col_wise": true,
+    "metric": "None"
+  }
+}

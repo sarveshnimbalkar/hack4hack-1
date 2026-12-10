@@ -1,0 +1,155 @@
+{
+  "run": "geo_context_encounters",
+  "mode": "invariant",
+  "split": "geographic",
+  "context": true,
+  "encounters": true,
+  "temporal": false,
+  "seed": 42,
+  "macro_f1": 0.32465784436675027,
+  "best_iteration": 200,
+  "train_rows": 19500,
+  "valid_rows": 5500,
+  "n_features": 310,
+  "classification": {
+    "at_anchor": {
+      "precision": 0.5476772616136919,
+      "recall": 0.4080145719489982,
+      "f1-score": 0.46764091858037576,
+      "support": 549.0
+    },
+    "cargo_transit": {
+      "precision": 0.5812854442344045,
+      "recall": 0.5061728395061729,
+      "f1-score": 0.5411350637923449,
+      "support": 1215.0
+    },
+    "catch_transshipment": {
+      "precision": 0.18831168831168832,
+      "recall": 0.23770491803278687,
+      "f1-score": 0.21014492753623187,
+      "support": 122.0
+    },
+    "drifting_breakdown": {
+      "precision": 0.2383177570093458,
+      "recall": 0.3469387755102041,
+      "f1-score": 0.28254847645429365,
+      "support": 147.0
+    },
+    "fuel_transfer": {
+      "precision": 0.3269230769230769,
+      "recall": 0.4358974358974359,
+      "f1-score": 0.37362637362637363,
+      "support": 117.0
+    },
+    "going_dark": {
+      "precision": 0.16083916083916083,
+      "recall": 0.21495327102803738,
+      "f1-score": 0.184,
+      "support": 107.0
+    },
+    "gps_spoofing": {
+      "precision": 0.1523809523809524,
+      "recall": 0.29906542056074764,
+      "f1-score": 0.20189274447949526,
+      "support": 107.0
+    },
+    "identity_swap": {
+      "precision": 1.0,
+      "recall": 0.045454545454545456,
+      "f1-score": 0.08695652173913043,
+      "support": 22.0
+    },
+    "longlining": {
+      "precision": 0.31007751937984496,
+      "recall": 0.2,
+      "f1-score": 0.24316109422492402,
+      "support": 400.0
+    },
+    "mpa_fishing": {
+      "precision": 0.10504201680672269,
+      "recall": 0.25,
+      "f1-score": 0.14792899408284024,
+      "support": 100.0
+    },
+    "purse_seining": {
+      "precision": 0.6621315192743764,
+      "recall": 0.8664688427299704,
+      "f1-score": 0.7506426735218509,
+      "support": 337.0
+    },
+    "rendezvous_wait": {
+      "precision": 0.3577586206896552,
+      "recall": 0.4029126213592233,
+      "f1-score": 0.3789954337899543,
+      "support": 206.0
+    },
+    "rescue_assist": {
+      "precision": 0.4,
+      "recall": 0.21428571428571427,
+      "f1-score": 0.27906976744186046,
+      "support": 28.0
+    },
+    "research_survey": {
+      "precision": 0.10625,
+      "recall": 0.0776255707762557,
+      "f1-score": 0.08970976253298153,
+      "support": 219.0
+    },
+    "sanctions_tanker": {
+      "precision": 0.2695035460992908,
+      "recall": 0.3064516129032258,
+      "f1-score": 0.28679245283018867,
+      "support": 124.0
+    },
+    "tanker_transit": {
+      "precision": 0.4419321685508736,
+      "recall": 0.4777777777777778,
+      "f1-score": 0.4591564335290977,
+      "support": 900.0
+    },
+    "trawling": {
+      "precision": 0.815068493150685,
+      "recall": 0.5352323838080959,
+      "f1-score": 0.6461538461538462,
+      "support": 667.0
+    },
+    "unlicensed_fishing": {
+      "precision": 0.16216216216216217,
+      "recall": 0.3157894736842105,
+      "f1-score": 0.21428571428571427,
+      "support": 133.0
+    },
+    "accuracy": 0.43563636363636365,
+    "macro avg": {
+      "precision": 0.37920341041255173,
+      "recall": 0.341152543070189,
+      "f1-score": 0.32465784436675027,
+      "support": 5500.0
+    },
+    "weighted avg": {
+      "precision": 0.47653165835290673,
+      "recall": 0.43563636363636365,
+      "f1-score": 0.4449362119071034,
+      "support": 5500.0
+    }
+  },
+  "params": {
+    "n_estimators": 200,
+    "learning_rate": 0.04,
+    "num_leaves": 15,
+    "max_depth": -1,
+    "min_child_samples": 80,
+    "colsample_bytree": 0.85,
+    "subsample": 0.85,
+    "subsample_freq": 1,
+    "reg_lambda": 6,
+    "reg_alpha": 0.3,
+    "class_weight": "balanced",
+    "verbosity": -1,
+    "n_jobs": 1,
+    "random_state": 42,
+    "max_bin": 63,
+    "force_col_wise": true
+  }
+}

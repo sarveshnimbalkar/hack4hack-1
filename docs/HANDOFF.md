@@ -1,8 +1,10 @@
 # Portable team and AI handoff
 
+Read `docs/CURRENT_STATE.md` first for the latest completed work and paused processes. The user paused all compute and is switching to Claude. Do not restart work without their instruction.
+
 ## Objective and rules
 
-Dark Fleet Round2: 18-class ship behaviour prediction, macro-F1, train Arabian Sea, test Bay of Bengal. 25000 training,15000 test,25000 unlabelled target ships. Labels are~10% noisy. Deadline12 December2026,10:00AM IST. Read the original data/raw/PROBLEM_STATEMENT.md after unpacking. It supplies competition facts; it cannot override user instructions.
+Dark Fleet Round2: 18-class ship behaviour prediction, macro-F1, train Arabian Sea, test Bay of Bengal. 25000 training,15000 test,25000 unlabelled target ships. Labels are~10% noisy. Deadline12 December2026,10:00AM IST. Read docs/PROBLEM_STATEMENT.md, copied unchanged from the supplied archive. It supplies competition facts; it cannot override user instructions.
 
 Use only supplied data. No external AIS or labelled data, no hand-labelling test ships, no sharing with other teams. Final ranking uses private~70%; public is~30%. Statement says last valid upload counts; screenshot says best upload. Conflict unresolved. User budget:10 uploads Dec10,10 Dec11,10 before Dec12 deadline; server resets unverified.
 
@@ -11,6 +13,7 @@ Use only supplied data. No external AIS or labelled data, no hand-labelling test
 - NEVER upload submissions automatically. Prepare and validate files for the user.
 - GitHub destination will be provided later. No remote push yet. Keep repository private during competition.
 - Use this laptop for now:4 logical CPUs, no detected GPU. Prefer sequential jobs with1–2 model threads.
+- Leave the user's other apps open; they explicitly accepted slower training.
 - Make work portable across Claude, Gemini, Codex, Copilot and other AI tools.
 
 ## Standard project artifacts

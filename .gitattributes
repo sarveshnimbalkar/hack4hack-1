@@ -2,3 +2,4 @@
 *.npz binary
 *.parquet binary
 *.zip binary
+submissions/*.csv -text whitespace=cr-at-eol

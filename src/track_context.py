@@ -90,10 +90,10 @@ def process(p, context):
     return f
 
 
-def extract(split, raw=None):
+def extract(split, raw=None, pings_path=None, output_path=None):
     raw=Path(raw or ROOT/'data/raw')
     context=load_context(raw)
-    pf=pq.ParquetFile(raw/f'{split}_pings.parquet')
+    pf=pq.ParquetFile(pings_path or raw/f'{split}_pings.parquet')
     carry=None; parts=[]
     for n,batch in enumerate(pf.iter_batches(batch_size=250000,columns=['ship_id','ts','lat','lon','sog'])):
         p=batch.to_pandas()
@@ -107,7 +107,8 @@ def extract(split, raw=None):
     if carry is not None and len(carry):parts.append(process(carry,context))
     f=pd.concat(parts)
     if not f.index.is_unique:raise ValueError('Expected ship-contiguous input')
-    out=ROOT/'data/processed'/f'{split}_context.parquet'
+    out=Path(output_path or ROOT/'data/processed'/f'{split}_context.parquet')
+    out.parent.mkdir(parents=True,exist_ok=True)
     f.to_parquet(out)
     print('Saved',out,f.shape,flush=True)
     return f

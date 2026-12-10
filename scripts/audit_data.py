@@ -13,7 +13,7 @@ for split,n in [('train',25000),('test',15000),('unlabelled',25000)]:
     assert (f.n_msgs>1).all() and (f.ts_max>=f.ts_min).all()
     universes[split]=set(f.index)
     summary[split]={'ships':len(f),'raw_messages':pq.ParquetFile(raw/f'{split}_pings.parquet').metadata.num_rows,'features':len(f.columns),'deduplicated_messages':int(f.n_msgs.sum())}
-    for kind in ['context','temporal']:
+    for kind in ['context','temporal','fastsequence']:
         path=processed/f'{split}_{kind}.parquet'
         if path.exists():
             extra=pd.read_parquet(path)

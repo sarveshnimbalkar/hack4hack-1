@@ -1,7 +1,9 @@
 # Team instructions
 
+- All compute work is currently PAUSED by the user. Read `docs/CURRENT_STATE.md` first. Do not resume jobs or start training until the user asks to continue.
+
 - Never upload a competition submission automatically. The user explicitly requires manual control of every upload.
-- Never push to GitHub until the user provides the destination. Keep the competition repository private during the round.
+- The user authorized GitHub destination `https://github.com/sarveshnimbalkar/hack4hack-1.git`. It was public when checked; obtain a private destination/visibility before exposing competition code or predictions. Do not upload competition submissions.
 - Use only supplied competition data. No manual test labelling or cross-team sharing.
 - Keep experiment names unique and record validation artifacts; do not overwrite prior candidate predictions.
 - Validation scores are source-domain diagnostics, not estimates of target/private leaderboard score.

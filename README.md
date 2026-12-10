@@ -2,6 +2,8 @@
 
 Team workspace for the synthetic AIS behaviour classification challenge. Train: Arabian Sea; target: Bay of Bengal. Metric: macro-F1 across 18 classes.
 
+**Current status: compute is paused at the user's request. Start with [the current Claude handoff](docs/CURRENT_STATE.md).** One checked candidate is available in `submissions/`; the strongest local baseline's full fit is paused. No leaderboard score is recorded.
+
 For Claude, Gemini, Codex, Copilot or another AI tool, start with [the shared handoff](docs/HANDOFF.md) and [experiment state](docs/EXPERIMENTS.md). Provider entry files point to the same plain Markdown instructions. Chat-only tools can use [the portable prompt](docs/TEAM_PROMPT.md). The Python pipeline has no dependency on an AI provider.
 
 ## Setup
