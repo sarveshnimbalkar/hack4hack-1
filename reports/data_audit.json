@@ -1,0 +1,23 @@
+{
+  "train": {
+    "ships": 25000,
+    "raw_messages": 4538039,
+    "features": 274,
+    "deduplicated_messages": 4493108,
+    "context_features": 28
+  },
+  "test": {
+    "ships": 15000,
+    "raw_messages": 1898423,
+    "features": 274,
+    "deduplicated_messages": 1879627,
+    "context_features": 28
+  },
+  "unlabelled": {
+    "ships": 25000,
+    "raw_messages": 3171783,
+    "features": 274,
+    "deduplicated_messages": 3140379,
+    "context_features": 28
+  }
+}

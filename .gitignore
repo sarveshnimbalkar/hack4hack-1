@@ -1,0 +1,13 @@
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+__pycache__/
+.venv/
+*.log
+.env
+.env.*
+.temporal_parts/
+releases/*.zip
