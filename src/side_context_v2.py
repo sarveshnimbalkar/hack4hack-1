@@ -113,7 +113,7 @@ def _process_batch(p: pd.DataFrame, zones_df, zones, sectors, licences):
     return out
 
 
-def extract(split: str, raw_dir: Path | None = None, processed_dir: Path | None = None, output_path: Path | None = None) -> pd.DataFrame:
+def extract(split: str, raw_dir: Path | None = None, processed_dir: Path | None = None, output_path: Path | None = None, batch_size: int = 50000) -> pd.DataFrame:
     raw = Path(raw_dir or ROOT / "data/raw")
     processed = Path(processed_dir or ROOT / "data/processed")
     zones_df, zones, sectors, licences, ports, calls, history = _load_tables(raw)
@@ -122,20 +122,22 @@ def extract(split: str, raw_dir: Path | None = None, processed_dir: Path | None 
     carry = None
     parts = []
     cols = ["ship_id", "ts", "lat", "lon", "sog", "nav_status"]
-    for i in range(pf.num_row_groups):
-        p = pf.read_row_group(i, columns=cols).to_pandas()
+    if batch_size < 1:
+        raise ValueError('batch_size must be positive')
+    # The nearest-zone calculation broadcasts against all zone vertices. Arrow
+    # batches bound that temporary matrix independently of Parquet row-group size.
+    for i, batch in enumerate(pf.iter_batches(batch_size=batch_size, columns=cols)):
+        p = batch.to_pandas()
         if carry is not None:
             p = pd.concat([carry, p], ignore_index=True)
         last_id = p["ship_id"].iloc[-1]
-        if i < pf.num_row_groups - 1:
-            carry = p[p["ship_id"] == last_id].copy()
-            complete = p[p["ship_id"] != last_id]
-        else:
-            carry = None
-            complete = p
+        carry = p[p["ship_id"] == last_id].copy()
+        complete = p[p["ship_id"] != last_id]
         if len(complete):
             parts.append(_process_batch(complete, zones_df, zones, sectors, licences))
-        print(f"side_context_v2 {split}: group {i + 1}/{pf.num_row_groups}", flush=True)
+        print(f"side_context_v2 {split}: batch {i + 1}", flush=True)
+    if carry is not None and len(carry):
+        parts.append(_process_batch(carry, zones_df, zones, sectors, licences))
 
     f = pd.concat(parts)
     if not f.index.is_unique:

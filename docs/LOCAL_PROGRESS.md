@@ -1,0 +1,35 @@
+# Local continuation after f64aee4
+
+Latest user instruction: **no GitHub push**. Keep all code, models, reports and candidates local. At 5% account weekly quota remaining, checkpoint work and hand over the best validated CSV. First account reading during this continuation:12% weekly remaining. Readings are account-wide and not a per-chat token count.
+
+Best reported public result remains v010,0.3523. Original ignored v010 artifacts were unavailable locally, so a new, clearly labelled control reconstruction is running; it does not fabricate the original metrics or public score.
+
+## Current jobs and checkpoints
+
+- `reports/control_recovery_validate.log`: `scripts/recover_v010.py --stage validate --name v018_recovered_v010 --threads 2`. Saves each completed development/verification panel plus base/specialist boosters and manifests under `reports/grouped/v018_recovered_v010`.
+- `reports/burst_cohort_build.log`: `scripts/build_reporting_cohort.py`. Rebuilds source features under `data/processed/v018_burst` from75%timestamp retention and two outages each3%oftrackduration. Original caches are preserved.
+- All three clean ping caches, source silence/context/synchronized encounters/swaps and source conditional reporting features are complete locally.
+
+## New work
+
+- Conditional q50/q90 reporting models: `src/reporting_normalization.py` (24 features; no behavior labels).
+- Deterministic bounded outages: `src/reporting_perturbations.py` and `scripts/probe_reporting_shift.py`.
+- Candidate comparison: `scripts/validate_reporting_candidate.py`, clean and burst grouped holdouts, new-core development training excludes verification ships.
+- Frozen physical GPS check: `scripts/audit_physical_decoder.py`. Source non-dimension event flags identify93GPS labels among101ships. Score against recovered control before exporting.
+- Optional noisy pair learner: `src/noisy_pair_learning.py`; ambiguous endpoint labels downweighted/omitted rather than hard positive.
+- Optional symmetric forward-noise objective: `src/robust_multiclass.py`. Exact gradient, approximate positive curvature, unweighted comparison required. Not yet benchmarked or promoted.
+
+## Evidence and limitations
+
+The label-free cadence probe chose burst75_2x03 as closest to unlabelled target reporting statistics. Standardized distribution discrepancy dropped from0.1768foruniform65to0.0926; this is **not classification evidence**. Median gap ratio9.01is closer to target thanuniform65at5.86.
+
+Only8source ships change dimensions; all are identity-swap labelled. Seventy other identity labels have no detected event. Missing events alone do not establish label errors. Existing v007 noise weights exempted classes below100examples, including identity and rescue.
+
+The original v010 calibration is not fully nested: some development model training can contain verification ships. Recovery preserves it for control parity and records this limitation. New source diagnostics are not public/private scores.
+
+## Next steps
+
+1. Finish control reconstruction and verify against documented northern0.30974/late0.36678scores.
+2. Run `scripts/audit_physical_decoder.py --name v019_physical_gps --control reports/grouped/v018_recovered_v010`.
+3. Once burst cohort is complete, run `scripts/validate_reporting_candidate.py --name v019_conditional_burst --threads 2`.
+4. Export only a justified candidate via explicit local full stage and validate all15000IDs. Competition uploads remain manual; GitHub pushes are prohibited by the latest user instruction.
