@@ -2,6 +2,8 @@
 
 ## PAUSED — latest user instruction
 
+Subsequent update: the user explicitly requested a GitHub push of this saved checkpoint. That authorizes publishing the code/handoff checkpoint, not resuming computation or uploading a competition submission. Raw/processed caches, models and detailed grouped artifacts remain Git-ignored and local.
+
 All active computation was suspended at the user's explicit request. Do not resume without a new user instruction. No GitHub push occurred during this continuation.
 
 Three suspended processes are recorded in the Git-ignored `.runtime/paused_jobs.json`: the local finish queue, reconstructed full-data fit, and reporting-candidate validation. Each record includes creation time and command. Verify those before using a PID; resume the worker jobs before the queue. In-progress fits are retained in memory; completed models/panels and all source/features are saved on disk. A machine restart loses unfinished in-memory fitting progress, which can be rerun from the saved inputs.

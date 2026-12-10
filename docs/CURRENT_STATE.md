@@ -1,6 +1,6 @@
 # Current state
 
-**Latest update: all work is paused at the user's request. New work is local only; do not push to GitHub. Read [local continuation and resume notes](LOCAL_PROGRESS.md) before doing anything.** The newly rebuilt control and feature caches are saved, but its full-data fit and reporting-candidate validation are suspended. No new improved CSV was completed.
+**Latest update: all compute remains paused. The user explicitly authorized pushing the saved checkpoint to GitHub. Read [local continuation and resume notes](LOCAL_PROGRESS.md) before doing anything.** The newly rebuilt control and feature caches are saved locally, but its full-data fit and reporting-candidate validation are suspended. No new improved CSV was completed.
 
 The supplied Round 2 files are in `data/raw/`. Base caches for all three splits, source context and encounters, and the 65%-thinned source base cache are in `data/processed/`.
 
