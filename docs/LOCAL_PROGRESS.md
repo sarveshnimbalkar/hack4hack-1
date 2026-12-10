@@ -1,5 +1,19 @@
 # Local continuation after f64aee4
 
+## PAUSED — latest user instruction
+
+All active computation was suspended at the user's explicit request. Do not resume without a new user instruction. No GitHub push occurred during this continuation.
+
+Three suspended processes are recorded in the Git-ignored `.runtime/paused_jobs.json`: the local finish queue, reconstructed full-data fit, and reporting-candidate validation. Each record includes creation time and command. Verify those before using a PID; resume the worker jobs before the queue. In-progress fits are retained in memory; completed models/panels and all source/features are saved on disk. A machine restart loses unfinished in-memory fitting progress, which can be rerun from the saved inputs.
+
+The complete reconstructed-control validation is saved in `reports/grouped/v018_recovered_v010/`: northern calibrated-specialist macro-F1 **0.3144135741**, late temporal **0.3604359949**. These differ from the earlier documented run and are not new public scores.
+
+The GPS physical-override audit completed with **zero changed predictions and zero gain** on every panel; it failed promotion and must not be exported as an improvement. The control already recognizes those source events.
+
+The conditional/burst comparison reached development-model fitting, but no final scores or promotion decision exist yet. The reconstructed full-data fit was also unfinished when paused. **No new CSV was completed.** The only local checked CSV remains `submissions/v004_sequence_capacity.csv`, the older public0.3408candidate. The best reported public result remains v010at0.3523; its original CSV is unavailable locally.
+
+All source/target clean, silence, side-context, synchronized encounter and swap caches are complete. The full source burst cohort and source conditional reporting cache are complete. The source pair-event cache has3901pairs. The latest complete test run passed47tests.
+
 Latest user instruction: **no GitHub push**. Keep all code, models, reports and candidates local. At 5% account weekly quota remaining, checkpoint work and hand over the best validated CSV. First account reading during this continuation:12% weekly remaining. Readings are account-wide and not a per-chat token count.
 
 Best reported public result remains v010,0.3523. Original ignored v010 artifacts were unavailable locally, so a new, clearly labelled control reconstruction is running; it does not fabricate the original metrics or public score.

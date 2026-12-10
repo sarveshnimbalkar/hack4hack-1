@@ -1,6 +1,7 @@
 # Team instructions
 
 - Read `docs/CURRENT_STATE.md` for the current data, validation and candidate state.
+- Work is currently PAUSED by the user. Read `docs/LOCAL_PROGRESS.md` first. Do not resume jobs or training until the user explicitly asks.
 - Latest user instruction: keep all new work local and DO NOT push to GitHub. This supersedes the earlier push authorization below. While actively working, check the account weekly quota; at 5% remaining, save a local handoff/checkpoints and provide the best available validated CSV.
 
 - Never upload a competition submission automatically. The user explicitly requires manual control of every upload.

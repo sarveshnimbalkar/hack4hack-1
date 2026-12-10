@@ -1,5 +1,7 @@
 # Current state
 
+**Latest update: all work is paused at the user's request. New work is local only; do not push to GitHub. Read [local continuation and resume notes](LOCAL_PROGRESS.md) before doing anything.** The newly rebuilt control and feature caches are saved, but its full-data fit and reporting-candidate validation are suspended. No new improved CSV was completed.
+
 The supplied Round 2 files are in `data/raw/`. Base caches for all three splits, source context and encounters, and the 65%-thinned source base cache are in `data/processed/`.
 
 The v005 grouped comparison and v006 fresh-block audit completed. The v006 variant that drops reporting-related features while retaining encounters improved macro-F1 on both new source panels, with paired uncertainty intervals that span zero. See [experiment results](EXPERIMENTS.md) for the scores, feature drift, and cadence stress results.
