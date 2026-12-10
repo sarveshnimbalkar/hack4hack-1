@@ -13,3 +13,7 @@ __pycache__/
 releases/*.zip
 
 .runtime/
+.DS_Store
+/reports/grouped/
+/submissions/*.csv
+/dark-fleet-round2/

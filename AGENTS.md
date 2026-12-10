@@ -1,6 +1,6 @@
 # Team instructions
 
-- All compute work is currently PAUSED by the user. Read `docs/CURRENT_STATE.md` first. Do not resume jobs or start training until the user asks to continue.
+- Read `docs/CURRENT_STATE.md` for the current data, validation and candidate state.
 
 - Never upload a competition submission automatically. The user explicitly requires manual control of every upload.
 - The user authorized pushing to `https://github.com/sarveshnimbalkar/hack4hack-1.git` after being informed that it is public and of the competition's sharing rule. Preserve its existing visibility unless the user requests a change. This GitHub authorization does not authorize competition submission uploads.
