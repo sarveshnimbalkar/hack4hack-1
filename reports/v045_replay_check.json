@@ -1,0 +1,8 @@
+{
+  "booster_replay_passed": true,
+  "alternate_max_absolute_error": 0.0,
+  "final_max_absolute_error": 0.0,
+  "csv_labels_match_exactly": true,
+  "ships": 15000,
+  "fitting": false
+}

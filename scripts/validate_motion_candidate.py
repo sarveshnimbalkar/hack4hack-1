@@ -38,7 +38,7 @@ def load_thin(ids):
     return add_motion(frame, "thin65")
 
 
-def fit(kind, clean, thin, y, evaluations, columns, classes, threads, *, normalize_training=True):
+def fit(kind, clean, thin, y, evaluations, columns, classes, threads, *, normalize_training=True, seed=42):
     first = normalize(clean) if normalize_training else clean
     second = normalize(thin) if normalize_training else thin
     train = pd.concat([first, second], ignore_index=True)
@@ -51,7 +51,7 @@ def fit(kind, clean, thin, y, evaluations, columns, classes, threads, *, normali
         model = lgb.LGBMClassifier(
             n_estimators=260, learning_rate=0.055, num_leaves=23, min_child_samples=45,
             reg_lambda=7, reg_alpha=0.35, colsample_bytree=0.85, subsample=0.85, subsample_freq=1,
-            max_bin=95, force_col_wise=True, class_weight="balanced", random_state=42,
+            max_bin=95, force_col_wise=True, class_weight="balanced", random_state=seed,
             n_jobs=threads, verbosity=-1,
         )
         model.fit(train[columns], labels, sample_weight=weights)
@@ -60,7 +60,7 @@ def fit(kind, clean, thin, y, evaluations, columns, classes, threads, *, normali
         class_weights = len(y) / (len(classes) * np.bincount(y, minlength=len(classes)))
         model = CatBoostClassifier(
             iterations=210, depth=5, learning_rate=0.07, loss_function="MultiClass",
-            l2_leaf_reg=8, random_seed=42, thread_count=threads, allow_writing_files=False,
+            l2_leaf_reg=8, random_seed=seed, thread_count=threads, allow_writing_files=False,
             border_count=64, class_weights=class_weights.tolist(), cat_features=categorical,
             verbose=False,
         )
@@ -212,7 +212,7 @@ def run(name, threads, *, claims=False, learner=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
-    parser.add_argument("--threads", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--threads", type=int, choices=range(1, 11), default=3)
     parser.add_argument("--claims", action="store_true", help="Include destination and AIS consistency features")
     parser.add_argument("--learner", choices=KINDS[:2], help="Benchmark only one learner")
     args = parser.parse_args()

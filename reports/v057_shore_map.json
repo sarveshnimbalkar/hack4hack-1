@@ -1,0 +1,19 @@
+{
+  "geographic": {
+    "flagged": 0,
+    "flagged_gps": 0,
+    "control": 0.3126583708723478,
+    "candidate": 0.3126583708723478
+  },
+  "temporal": {
+    "flagged": 0,
+    "flagged_gps": 0,
+    "control": 0.35878421231336244,
+    "candidate": 0.35878421231336244
+  },
+  "target": {
+    "flagged": 0,
+    "possible_changes": 0,
+    "previous_classes": {}
+  }
+}

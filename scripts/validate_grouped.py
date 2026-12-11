@@ -258,7 +258,7 @@ def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True, help="Unique directory name under reports/grouped/")
-    parser.add_argument("--threads", type=int, choices=(1, 2, 3), default=2)
+    parser.add_argument("--threads", type=int, choices=range(1, 11), default=2)
     parser.add_argument("--audit-from", metavar="REFERENCE_RUN",
                         help="Run a four-arm ablation on fresh blocks using verified reference-run groups")
     parser.add_argument("--quantile", type=float, default=0.78)

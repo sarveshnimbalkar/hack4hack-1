@@ -1,0 +1,50 @@
+{
+  "geographic": {
+    "ships": 2886,
+    "macro_f1": 0.29894430782893977,
+    "per_class": {
+      "at_anchor": 0.6904761904761905,
+      "cargo_transit": 0.6265895953757226,
+      "catch_transshipment": 0.17679558011049723,
+      "drifting_breakdown": 0.15568862275449102,
+      "fuel_transfer": 0.17391304347826086,
+      "going_dark": 0.16793893129770993,
+      "gps_spoofing": 0.0784313725490196,
+      "identity_swap": 0.0,
+      "longlining": 0.23766816143497757,
+      "mpa_fishing": 0.17094017094017094,
+      "purse_seining": 0.771689497716895,
+      "rendezvous_wait": 0.12280701754385964,
+      "rescue_assist": 0.25806451612903225,
+      "research_survey": 0.1597222222222222,
+      "sanctions_tanker": 0.42105263157894735,
+      "tanker_transit": 0.4399260628465804,
+      "trawling": 0.6264367816091954,
+      "unlicensed_fishing": 0.10285714285714286
+    }
+  },
+  "temporal": {
+    "ships": 5183,
+    "macro_f1": 0.3592815221122867,
+    "per_class": {
+      "at_anchor": 0.6657552973342447,
+      "cargo_transit": 0.5748440748440748,
+      "catch_transshipment": 0.2490272373540856,
+      "drifting_breakdown": 0.3236514522821577,
+      "fuel_transfer": 0.32941176470588235,
+      "going_dark": 0.2540983606557377,
+      "gps_spoofing": 0.27807486631016043,
+      "identity_swap": 0.42105263157894735,
+      "longlining": 0.2784272051009564,
+      "mpa_fishing": 0.18960244648318042,
+      "purse_seining": 0.7428571428571429,
+      "rendezvous_wait": 0.18666666666666668,
+      "rescue_assist": 0.375,
+      "research_survey": 0.08722741433021806,
+      "sanctions_tanker": 0.26573426573426573,
+      "tanker_transit": 0.4618501012829169,
+      "trawling": 0.6224961479198767,
+      "unlicensed_fishing": 0.16129032258064516
+    }
+  }
+}

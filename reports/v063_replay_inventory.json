@@ -1,0 +1,48 @@
+{
+  "temporal_by_date": 8250,
+  "temporal_added_by_group": 12,
+  "sizes": {
+    "oof_clean": 25000,
+    "oof_thin": 25000,
+    "probs_north": 8028,
+    "probs_late": 8262,
+    "test_probs": 15000,
+    "un_probs": 25000
+  },
+  "id_hashes": {
+    "oof_clean": "1b4332c1e3dd788818cb7aedf2279b1b85a180d2397b51ad65fa634ec187b0c6",
+    "oof_thin": "1b4332c1e3dd788818cb7aedf2279b1b85a180d2397b51ad65fa634ec187b0c6",
+    "probs_north": "36c51415686d6d7c0a7a4a1095ae2a3202ff6fc51fba1ecc016675d7b291ae4d",
+    "probs_late": "ecd9ecf13f3a944d543bc3b7d4c9c9c46b8b5ffd220fc7167b3b439b1c794d88",
+    "test_probs": "6f6ce4d7bc75b1b5a5a294ac015f6e30ce2ee51a2a7b460f9dbd84438da44615",
+    "un_probs": "a75e4bf64d64dac3883c13f47bde797b159978a5f1d12dadaf06ca5df04035be"
+  },
+  "complete_members": [],
+  "missing_members": [
+    "ais_claims_lgb",
+    "cat_d6_v3",
+    "cat_v2_thinaug",
+    "cat_v3_clean",
+    "lgb_v2_et55",
+    "lgb_v3_et_clean",
+    "motion_pure_lgb",
+    "seq_nn_v1",
+    "seq_transformer_v2",
+    "tab_glu_v2",
+    "tab_glu_v3_clean",
+    "tab_resnet_v1",
+    "tab_resnet_v3"
+  ],
+  "partial_panels": {
+    "late": {
+      "ships": 8262,
+      "raw_argmax_macro_f1": 0.3160953531467293,
+      "log_loss": 1.205851829978476
+    },
+    "north": {
+      "ships": 8028,
+      "raw_argmax_macro_f1": 0.31928788372276024,
+      "log_loss": 1.201214858837238
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "train": {
+    "ships": 25000,
+    "shape": [
+      25000,
+      29,
+      96
+    ],
+    "supported_share_quantiles": [
+      0.10416666666666667,
+      0.8020833333333334,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "adjacent_supported_pairs_quantiles": [
+      8.0,
+      74.0,
+      95.0,
+      95.0,
+      95.0
+    ],
+    "zero_supported_pairs": 0,
+    "all_finite": true
+  },
+  "thin65": {
+    "ships": 25000,
+    "shape": [
+      25000,
+      29,
+      96
+    ],
+    "supported_share_quantiles": [
+      0.020833333333333332,
+      0.6875,
+      0.9375,
+      1.0,
+      1.0
+    ],
+    "adjacent_supported_pairs_quantiles": [
+      0.0,
+      61.0,
+      88.0,
+      95.0,
+      95.0
+    ],
+    "zero_supported_pairs": 1,
+    "all_finite": true
+  },
+  "test": {
+    "ships": 15000,
+    "shape": [
+      15000,
+      29,
+      96
+    ],
+    "supported_share_quantiles": [
+      0.0625,
+      0.6458333333333334,
+      0.8854166666666666,
+      1.0,
+      1.0
+    ],
+    "adjacent_supported_pairs_quantiles": [
+      3.0,
+      57.0,
+      82.0,
+      95.0,
+      95.0
+    ],
+    "zero_supported_pairs": 0,
+    "all_finite": true
+  },
+  "unlabelled": {
+    "ships": 25000,
+    "shape": [
+      25000,
+      29,
+      96
+    ],
+    "supported_share_quantiles": [
+      0.052083333333333336,
+      0.6354166666666666,
+      0.8854166666666666,
+      1.0,
+      1.0
+    ],
+    "adjacent_supported_pairs_quantiles": [
+      3.0,
+      57.0,
+      82.0,
+      95.0,
+      95.0
+    ],
+    "zero_supported_pairs": 0,
+    "all_finite": true
+  }
+}

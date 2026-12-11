@@ -1,0 +1,78 @@
+{
+  "control": {
+    "clean": {
+      "macro": 0.37121216428634163,
+      "family": {
+        "at_anchor": 0.6430501350945662,
+        "catch_transshipment": 0.30404463040446306,
+        "drifting_breakdown": 0.27136752136752135,
+        "fuel_transfer": 0.3354673495518566,
+        "rendezvous_wait": 0.36266924564796904,
+        "rescue_assist": 0.2716049382716049
+      }
+    },
+    "thin": {
+      "macro": 0.367448827454045,
+      "family": {
+        "at_anchor": 0.6448430493273543,
+        "catch_transshipment": 0.3016759776536313,
+        "drifting_breakdown": 0.2706766917293233,
+        "fuel_transfer": 0.32950191570881227,
+        "rendezvous_wait": 0.35507601765571356,
+        "rescue_assist": 0.2716049382716049
+      }
+    }
+  },
+  "existing_features": {
+    "clean": {
+      "macro": 0.3670116656991712,
+      "family": {
+        "at_anchor": 0.6538631998818142,
+        "catch_transshipment": 0.3079056865464632,
+        "drifting_breakdown": 0.27050053248136313,
+        "fuel_transfer": 0.3317422434367542,
+        "rendezvous_wait": 0.3312302839116719,
+        "rescue_assist": 0.21794871794871795
+      }
+    },
+    "thin": {
+      "macro": 0.36142556393066666,
+      "family": {
+        "at_anchor": 0.6545401202875165,
+        "catch_transshipment": 0.3087621696801113,
+        "drifting_breakdown": 0.26552462526766596,
+        "fuel_transfer": 0.32406287787182586,
+        "rendezvous_wait": 0.3111587982832618,
+        "rescue_assist": 0.20125786163522014
+      }
+    }
+  },
+  "drift_and_partner_features": {
+    "clean": {
+      "macro": 0.36733098799957126,
+      "family": {
+        "at_anchor": 0.6538858575431352,
+        "catch_transshipment": 0.3079056865464632,
+        "drifting_breakdown": 0.27078891257995735,
+        "fuel_transfer": 0.33253588516746413,
+        "rendezvous_wait": 0.3268112109994712,
+        "rescue_assist": 0.22641509433962265
+      }
+    },
+    "thin": {
+      "macro": 0.3641715883477554,
+      "family": {
+        "at_anchor": 0.6569920844327177,
+        "catch_transshipment": 0.30833333333333335,
+        "drifting_breakdown": 0.2623655913978495,
+        "fuel_transfer": 0.3333333333333333,
+        "rendezvous_wait": 0.31957104557640753,
+        "rescue_assist": 0.2331288343558282
+      }
+    }
+  },
+  "v024_published": {
+    "clean": 0.38214,
+    "thin": 0.37999
+  }
+}

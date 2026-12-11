@@ -144,7 +144,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
     parser.add_argument("--base-name", default="v008_reporting_swap")
-    parser.add_argument("--threads", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--threads", type=int, choices=range(1, 11), default=3)
     options = parser.parse_args()
     for value in (options.name, options.base_name):
         if not value.isascii() or not value.replace("_", "").replace("-", "").isalnum():

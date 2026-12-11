@@ -104,10 +104,10 @@ class TrajectoryNet(nn.Module):
         return self.class_head(combined), self.group_head(combined)
 
 
-def fit_model(clean, thin, clean_seq, thin_seq, labels, classes, columns, epochs, threads):
+def fit_model(clean, thin, clean_seq, thin_seq, labels, classes, columns, epochs, threads, seed=917, pretrained_state=None):
     torch.set_num_threads(threads)
-    torch.manual_seed(917)
-    rng = np.random.default_rng(917)
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
     enc = TabularEncoder(pd.concat([clean, thin]), columns)
     clean_tab, thin_tab = enc.transform(clean), enc.transform(thin)
     clean_pos, thin_pos = clean_seq.positions(clean.index), thin_seq.positions(thin.index)
@@ -118,6 +118,11 @@ def fit_model(clean, thin, clean_seq, thin_seq, labels, classes, columns, epochs
     mapping = {label: i for i, group in enumerate(GROUPS) for label in group}
     group = np.asarray([mapping[name] for name in classes], dtype=np.int64)[labels]
     model = TrajectoryNet(len(clean_tab[0]), len(classes))
+    if pretrained_state is not None:
+        allowed={k:v for k,v in pretrained_state.items() if k.startswith(('initial.','residual.'))}
+        if not allowed or set(allowed)!=set(k for k in model.state_dict() if k.startswith(('initial.','residual.'))):
+            raise ValueError('Pretraining must cover the complete trajectory encoder')
+        model.load_state_dict(allowed,strict=False)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.0018, weight_decay=0.008)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=0.00015)
     start = perf_counter()
@@ -293,7 +298,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
     parser.add_argument("--epochs", type=int, default=28)
-    parser.add_argument("--threads", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--threads", type=int, choices=range(1, 11), default=3)
     args = parser.parse_args()
     if not args.name.isascii() or not args.name.replace("_", "").replace("-", "").isalnum() or args.epochs < 6:
         parser.error("Use letters, numbers, underscores or dashes in the name and at least six epochs")

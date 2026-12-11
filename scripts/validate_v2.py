@@ -273,7 +273,7 @@ def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
-    parser.add_argument("--threads", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--threads", type=int, choices=range(1, 11), default=3)
     parser.add_argument("--stress-cache", type=Path, help="Reuse or build a real 65%% thinning cache")
     parser.add_argument("--geographic-from", type=Path, help="Reuse verified score artifacts from an interrupted run")
     parser.add_argument("--noise-check", action="store_true", help="Evaluate soft grouped OOF weights on the temporal fold")

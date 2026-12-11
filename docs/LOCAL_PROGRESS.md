@@ -1,5 +1,37 @@
 # Local continuation after f64aee4
 
+## Latest experiment state, 11 Dec 2026
+
+The user resumed experiments and lifted the three-thread limit. The supplied submission_v022_ensemble.csv scored 0.3938 publicly according to the user. The local v022 transit probe is a different file. See notes.md for challenger results. Historical status entries follow.
+
+## Historical pause, 11 Dec 2026
+
+User explicitly requested pausing all work. No training job was active at pause. The recurring continuation automation was deleted. Do not start training, feature jobs, research or scheduled continuation until the user explicitly resumes. All completed source/validation/model artifacts remain local. Best confirmed public CSV remains v033 .3841. v049/v050/v052 failed promotion; no new qualifying CSV exists. Latest activity was read-only temporal-phase feasibility research, saved as reports/v053_temporal_phase_feasibility.json; no new phase model was trained. Manual competition uploads only. Earlier resume/active descriptions below are superseded.
+
+
+## New modeling family tested — v052
+
+User requested a completely different approach. v051 read-only audit found temporal full-feature component .378296 versus final nested blend .358784, showing loss from the fitted combination. Base class-bias gains on development reversed on outer panels; this is not a universal calibration failure or proof of the hidden-test cause.
+
+v052 replaced stacked trees/neural models with a standalone Nyström RBF modified-Huber margin classifier. Completed: geographic .302841 versus archived v033 .317321; temporal .357171 versus .372426. Failed promotion; no CSV exported. Report reports/v052_corrected_comparison.md; model src/kernel_margin.py; runner scripts/validate_kernel_nested.py. Two kernel tests pass with warnings treated as errors; frozen hash/probability integrity checks pass. Worker74652 exited0, no training active. No post-outer class cherry-picking. Best public remains v033 .3841. CPU cap3, work local, all uploads manual. Earlier active-job descriptions below are historical.
+
+
+## v050 completed — failed promotion
+
+Candidate geographic .312818 vs archived v033 .317321 (−.004503); temporal .359941 vs .372426 (−.012485). Small gains over the corrected nested control fail the fixed material gate. No new CSV exported. Worker55687 has exited successfully; no training job active. Report: reports/v050_corrected_comparison.md; results appended to notes.md. Public best remains v033 .3841. Uploads manual; new work local, CPU cap3. Earlier running notices below are historical.
+
+## v049 complete; v050 active — 11 Dec 2026
+
+v049 worker38174 completed successfully; its candidate failed both outer panels and both promotion hurdles. Completed report reports/v049_corrected_comparison.md, results appended to notes.md. No CSV exported. v050 conditional-reporting experiment has started sequentially under3threads; use reports/v050_conditional_nested.log and its active command session. No other training should start concurrently. No competition submission has been uploaded automatically.
+
+## Active resume — 11 Dec 2026
+
+The latest user explicitly requested continuing corrected validation. v049 resumed from its saved geographic development prediction checkpoint using **3 threads** in command session38174. The prior session34737 was stopped solely to apply the current user-supplied cap. The original protocol and all completed prediction artifacts are retained. Temporal development then outer geographic/temporal fits remain; selection must freeze before outer fits. No CSV until both fixed gates pass; uploads manual. See notes.md and reports/v049_nested_rebuild.log. Earlier paused jobs must not be restarted.
+
+## Resumed by user — 2026-12-10
+
+The user resumed new model experiments and authorized all 10 CPU threads. Historical paused jobs below must not be restarted blindly; v046/v047 stability completed and supported v045; saved-booster replay exact. No heavy job active. v045 public score is 0.3838 (below v033); v048 audit complete; v049 strict nested rebuild is running. See notes.md for current experiments. Competition uploads remain manual.
+
 ## PAUSED — latest user instruction
 
 Subsequent update: the user explicitly requested a GitHub push of this saved checkpoint. That authorizes publishing the code/handoff checkpoint, not resuming computation or uploading a competition submission. Raw/processed caches, models and detailed grouped artifacts remain Git-ignored and local.

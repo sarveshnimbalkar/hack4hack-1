@@ -109,7 +109,7 @@ def export_candidate(name, threads, report):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
-    parser.add_argument("--threads", choices=(1, 2, 3), type=int, default=3)
+    parser.add_argument("--threads", choices=range(1, 11), type=int, default=3)
     parser.add_argument("--export-from", type=Path, help="Refit a frozen classwise experiment and export its CSV")
     args = parser.parse_args()
     if not args.name.isascii() or not args.name.replace("_", "").replace("-", "").isalnum():

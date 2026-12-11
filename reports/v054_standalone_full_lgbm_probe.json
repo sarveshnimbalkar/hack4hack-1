@@ -1,0 +1,11 @@
+{
+  "run": "v054_standalone_full_lgbm_probe",
+  "status": "exploratory; validation gate waived by latest user request; hidden score unknown",
+  "method": "Standalone saved full-data three-seed LightGBM component, historical base bias retained, strict swap decoding; no v021/v033 blend",
+  "source_probability_sha256": "22147c9391ebec750d010e95c0e2cbacaebe601ad845c871bba437b7eeec48b9",
+  "submission_sha256": "916606158699061663d10884e532918f2a2a7b94c51380333341590c829f6928",
+  "changes_vs_v033": 5176,
+  "rows": 15000,
+  "uploads": "manual only",
+  "limitations": "Uses historical full refit and its historical thin-feature limitations; not the corrected v049 component or a newly trained model."
+}

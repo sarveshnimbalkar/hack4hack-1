@@ -1,0 +1,115 @@
+{
+  "development_verification_label_reuse": {
+    "geographic": {
+      "development_training_ships": 15911,
+      "verification_ships_used_in_development_training": 5593
+    },
+    "temporal": {
+      "development_training_ships": 12195,
+      "verification_ships_used_in_development_training": 1433
+    }
+  },
+  "important_feature_drift": [
+    {
+      "feature": "geom_speed_cv",
+      "gain_share": 0.030944371819428506,
+      "train_target_ks": 0.17612000000000005
+    },
+    {
+      "feature": "exact_ctx_fishing_without_longline_licence_share",
+      "gain_share": 0.025090251646784523,
+      "train_target_ks": 0.06991999999999998
+    },
+    {
+      "feature": "sog_min",
+      "gain_share": 0.021474501885393217,
+      "train_target_ks": 0.19772
+    },
+    {
+      "feature": "speed_lt_8",
+      "gain_share": 0.021194487714831435,
+      "train_target_ks": 0.08063999999999999
+    },
+    {
+      "feature": "speed_lt_2",
+      "gain_share": 0.018538484921813134,
+      "train_target_ks": 0.17808000000000002
+    },
+    {
+      "feature": "speed_lt_3",
+      "gain_share": 0.017614975962302368,
+      "train_target_ks": 0.19696000000000002
+    },
+    {
+      "feature": "registry_vessel_type",
+      "gain_share": 0.01633341166808832,
+      "train_target_ks": null
+    },
+    {
+      "feature": "ais_claim_heading_vs_course_moving",
+      "gain_share": 0.014758439270786421,
+      "train_target_ks": 0.04799110230488274
+    },
+    {
+      "feature": "motion_speed_change_16",
+      "gain_share": 0.014530011637809424,
+      "train_target_ks": 0.13843250757978487
+    },
+    {
+      "feature": "licence_longline_count",
+      "gain_share": 0.013738045591233827,
+      "train_target_ks": 0.00047999999999992493
+    },
+    {
+      "feature": "geom_qt_range_rel",
+      "gain_share": 0.01162253819577884,
+      "train_target_ks": 0.17843999999999996
+    },
+    {
+      "feature": "licence_count",
+      "gain_share": 0.011432360419094203,
+      "train_target_ks": 0.055560000000000054
+    },
+    {
+      "feature": "licence_trawl_count",
+      "gain_share": 0.010873941098383398,
+      "train_target_ks": 0.05296000000000001
+    },
+    {
+      "feature": "kin_rot_zero_when_turning",
+      "gain_share": 0.010418154048427608,
+      "train_target_ks": 0.1765279936045115
+    },
+    {
+      "feature": "sog_std",
+      "gain_share": 0.010347455586576395,
+      "train_target_ks": 0.16487999999999997
+    },
+    {
+      "feature": "implied_speed_mean",
+      "gain_share": 0.01018624005069803,
+      "train_target_ks": 0.19528
+    },
+    {
+      "feature": "course_concentration",
+      "gain_share": 0.009945171898328574,
+      "train_target_ks": 0.09004000000000001
+    },
+    {
+      "feature": "sog_max",
+      "gain_share": 0.009519339552951494,
+      "train_target_ks": 0.22736
+    },
+    {
+      "feature": "motion_straightness_4",
+      "gain_share": 0.00946067383299081,
+      "train_target_ks": 0.08400427916769129
+    },
+    {
+      "feature": "sog_q10",
+      "gain_share": 0.009362305267409535,
+      "train_target_ks": 0.20064000000000004
+    }
+  ],
+  "interpretation": "Reuse of outer verification ships in development-model training contaminates meta-selection independence. Feature drift is a covariate diagnostic, not evidence of target-label errors."
+}

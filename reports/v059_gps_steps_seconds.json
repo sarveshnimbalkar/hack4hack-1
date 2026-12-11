@@ -1,0 +1,15 @@
+{
+  "geographic": {
+    "flagged": 1,
+    "correct_flags": 1,
+    "control": 0.3126583708723478,
+    "candidate": 0.3126583708723478
+  },
+  "temporal": {
+    "flagged": 20,
+    "correct_flags": 18,
+    "control": 0.35878421231336244,
+    "candidate": 0.35878421231336244
+  },
+  "target_changes": 0
+}

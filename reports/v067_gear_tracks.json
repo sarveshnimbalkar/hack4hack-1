@@ -1,0 +1,78 @@
+{
+  "control": {
+    "clean": {
+      "macro": 0.37121216428634163,
+      "family": {
+        "longlining": 0.30622188905547226,
+        "mpa_fishing": 0.1763779527559055,
+        "purse_seining": 0.7322432294328053,
+        "research_survey": 0.16760145166611679,
+        "trawling": 0.6594090202177294,
+        "unlicensed_fishing": 0.20220082530949107
+      }
+    },
+    "thin": {
+      "macro": 0.367448827454045,
+      "family": {
+        "longlining": 0.3101704439033527,
+        "mpa_fishing": 0.178060413354531,
+        "purse_seining": 0.7254952405454078,
+        "research_survey": 0.17175444481717544,
+        "trawling": 0.6603382809803244,
+        "unlicensed_fishing": 0.18885245901639344
+      }
+    }
+  },
+  "existing_features": {
+    "clean": {
+      "macro": 0.3767835091797651,
+      "family": {
+        "longlining": 0.33184205407508266,
+        "mpa_fishing": 0.24786324786324787,
+        "purse_seining": 0.7135515282661617,
+        "research_survey": 0.16030801540077003,
+        "trawling": 0.6525339516396158,
+        "unlicensed_fishing": 0.23897911832946636
+      }
+    },
+    "thin": {
+      "macro": 0.3712001339206561,
+      "family": {
+        "longlining": 0.32716763005780347,
+        "mpa_fishing": 0.22922636103151864,
+        "purse_seining": 0.7080272108843537,
+        "research_survey": 0.16103522645578722,
+        "trawling": 0.6526559655800099,
+        "unlicensed_fishing": 0.23688663282571912
+      }
+    }
+  },
+  "gear_and_track_features": {
+    "clean": {
+      "macro": 0.3771153435643421,
+      "family": {
+        "longlining": 0.33300838370052643,
+        "mpa_fishing": 0.23579545454545456,
+        "purse_seining": 0.7176025917926566,
+        "research_survey": 0.16297857393747806,
+        "trawling": 0.6563170933113129,
+        "unlicensed_fishing": 0.2453488372093023
+      }
+    },
+    "thin": {
+      "macro": 0.3719566417053604,
+      "family": {
+        "longlining": 0.3282427991494297,
+        "mpa_fishing": 0.23044096728307253,
+        "purse_seining": 0.7114020731042008,
+        "research_survey": 0.16768183446793264,
+        "trawling": 0.6537698412698413,
+        "unlicensed_fishing": 0.23707865168539327
+      }
+    }
+  },
+  "v024_published": {
+    "clean": 0.38214,
+    "thin": 0.37999
+  }
+}

@@ -186,7 +186,7 @@ def run(name, threads):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
-    parser.add_argument("--threads", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--threads", type=int, choices=range(1, 11), default=3)
     args = parser.parse_args()
     if not args.name.isascii() or not args.name.replace("_", "").replace("-", "").isalnum():
         parser.error("Run names may contain letters, numbers, dashes or underscores")
